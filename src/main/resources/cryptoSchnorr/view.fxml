@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cryptoSchnorr.Controller">
+    <VBox spacing="10.0" alignment="TOP_CENTER" prefWidth="450.0">
+        <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+        </padding>
+
+        <Label text="Podpis Cyfrowy Schnorra">
+            <font>
+                <Font name="System Bold" size="22.0"/>
+            </font>
+        </Label>
+
+        <VBox spacing="5.0" style="-fx-border-color: #ccc; -fx-padding: 10; -fx-border-radius: 5;">
+            <Label text="Parametry (p, q) i Klucz Prywatny (x)" style="-fx-font-weight: bold;"/>
+            <HBox spacing="10.0">
+                <TextField fx:id="p" promptText="Liczba p" HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="q" promptText="Liczba q" HBox.hgrow="ALWAYS"/>
+            </HBox>
+            <PasswordField fx:id="x" promptText="Klucz prywatny x (tajny)"/>
+            <Button text="1. GENERUJ / USTAW PARAMETRY" onAction="#setupSchnorr" maxWidth="Infinity"
+                    style="-fx-background-color: #2196F3; -fx-text-fill: white;"/>
+        </VBox>
+
+        <VBox spacing="5.0">
+            <Label text="Wiadomość do podpisania/weryfikacji:"/>
+            <TextArea fx:id="up" promptText="Wpisz treść wiadomości..." prefHeight="60.0" wrapText="true"/>
+        </VBox>
+
+        <HBox spacing="10.0" alignment="CENTER">
+            <Button text="2. PODPISZ" onAction="#handleSign" prefWidth="150.0"
+                    style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            <Button text="3. WERYFIKUJ" onAction="#handleVerify" prefWidth="150.0"
+                    style="-fx-background-color: #FF9800; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        </HBox>
+
+        <VBox spacing="5.0" style="-fx-border-color: #ccc; -fx-padding: 10; -fx-border-radius: 5;">
+            <Label text="Podpis (r, s)" style="-fx-font-weight: bold;"/>
+            <HBox spacing="10.0">
+                <TextField fx:id="r" promptText="Wynik r" HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="s" promptText="Wynik s" HBox.hgrow="ALWAYS"/>
+            </HBox>
+        </VBox>
+
+        <VBox spacing="5.0">
+            <Label text="Generator (g):"/>
+            <TextArea fx:id="g" prefHeight="40.0" editable="false" wrapText="true"
+                      style="-fx-control-inner-background: #eee;"/>
+            <Label text="Klucz Publiczny (y):"/>
+            <TextArea fx:id="y" prefHeight="40.0" editable="false" wrapText="true"
+                      style="-fx-control-inner-background: #eee;"/>
+        </VBox>
+
+        <TextArea fx:id="statusLabel" prefHeight="50.0" editable="false"
+                  style="-fx-text-fill: blue; -fx-font-weight: bold;" text="Status: Gotowy"/>
+    </VBox>
+</ScrollPane>

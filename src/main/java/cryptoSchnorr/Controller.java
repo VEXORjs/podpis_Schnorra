@@ -50,12 +50,14 @@ public class Controller {
             task.setOnFailed(event -> {
                 statusLabel.setText("Błąd podczas obliczeń w tle!");
                 event.consume();
+                logger.error(event.getSource().getException());
             });
 
             new Thread(task).start();
 
         } catch (NumberFormatException e) {
             statusLabel.setText("Błąd: Wprowadź poprawne liczby!");
+            logger.error(e.getMessage());
         }
     }
 
@@ -129,6 +131,7 @@ public class Controller {
         } catch (Exception e) {
             statusLabel.setText("Błąd: Niepoprawny format danych!");
             statusLabel.setStyle("-fx-text-fill: orange");
+            logger.error(e.getMessage());
         }
     }
 }
